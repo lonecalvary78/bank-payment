@@ -1,0 +1,27 @@
+name: linter
+on:
+  push:
+    branches:
+       - master
+jobs:
+   linter:
+      runs-on: ubuntu-latest
+      env:
+        GO_VERSION: 1.27.5
+        GOLANGCI_VERSION: v2.16
+      strategy:
+         matrix:
+            modules: ["common-model"]
+      steps:
+        - id: checkout
+          uses: actions/checkout@v7
+        - id: go-setup
+          uses: actions/setup-go@v7
+          with:
+            go-version: ${{ env.GO_VERSION }}
+        - id: golangci-lint
+          uses: golangci/golangci-lint-action@v9
+          with:
+            version: ${{ env.GOLANGCI_VERSION }}
+            working-directory: ${{ matrix.modules }}   
+
