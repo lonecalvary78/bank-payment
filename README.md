@@ -3,6 +3,9 @@
 
 A showcase for the payment in online banking application
 
+## Shared Modules
+- **common-model** provides all models that can be used across services(APIRequest, APIResponse, APIError, and Money datatype)
+
 ## Stacks
 - **Language**: Go
 - **LIbraries**: net/http, sonic
