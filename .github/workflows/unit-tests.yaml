@@ -1,0 +1,28 @@
+name: unit-tests
+on:
+   workflow_call:
+      inputs:
+         module_type:
+            type: string
+            required: true
+         sub_modules:
+            type: string
+            required: true   
+env:
+    GO_VERSION: 1.27.5
+jobs:
+    unit-test-shared-module:
+      runs-on: ubuntu-latest
+      if: ${{ inputs.module_type == 'shared'}} 
+      steps:
+        - id: checkout
+          uses: actions/checkout@v7
+        - id: go-setup
+          uses: actions/setup-go@v7
+          with:
+            go-version: ${{ env.GO_VERSION }}
+        - id: unit-tests
+          run: go test ./...
+          working-directory: ${{ inputs.sub_modules }}
+
+
