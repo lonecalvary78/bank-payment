@@ -1,4 +1,4 @@
-name: linter
+name: linter-checks
 on:
   push:
     branches:
@@ -6,7 +6,7 @@ on:
     paths-ignore:
       - 'README.md' 
 jobs:
-   linter:
+   linter-checks:
       runs-on: ubuntu-latest
       env:
         GO_VERSION: 1.27.5
