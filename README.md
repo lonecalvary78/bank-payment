@@ -5,6 +5,7 @@ A showcase for the payment in online banking application
 
 ## Shared Modules
 - **common-model** provides all models that can be used across services(APIRequest, APIResponse, APIError, and Money datatype)
+- **common-validator** provides the validation function which can be used for validating any payload in any service  
 
 ## Stacks
 - **Language**: Go
