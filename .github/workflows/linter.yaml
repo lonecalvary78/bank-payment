@@ -5,15 +5,17 @@ on:
        - master
     paths-ignore:
       - 'README.md' 
+
+env:
+  GO_VERSION: 1.27.5
+  GOLANGCI_VERSION: v2.16
+
 jobs:
-   linter-checks:
+   linter-shared-modules:
       runs-on: ubuntu-latest
-      env:
-        GO_VERSION: 1.27.5
-        GOLANGCI_VERSION: v2.16
       strategy:
          matrix:
-            modules: ["common-model", "common-validator"]
+            shared-modules: ["common-model", "common-validator"]
       steps:
         - id: checkout
           uses: actions/checkout@v7
@@ -25,5 +27,5 @@ jobs:
           uses: golangci/golangci-lint-action@v9
           with:
             version: ${{ env.GOLANGCI_VERSION }}
-            working-directory: ${{ matrix.modules }}   
+            working-directory: ${{ matrix.shared-modules }}   
 
