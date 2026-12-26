@@ -17,7 +17,7 @@ jobs:
       runs-on: ubuntu-latest
       strategy:
          matrix:
-            shared-modules: ["common-model", "common-validator"]
+            shared-modules: &shared-modules ["common-model", "common-validator"]
       steps:
         - id: checkout
           uses: actions/checkout@v7
@@ -30,9 +30,15 @@ jobs:
           with:
             version: ${{ env.GOLANGCI_VERSION }}
             working-directory: ${{ matrix.shared-modules }}
-        - id: unit-tests
-          uses: ./github/workflows/unit-tests.yaml
-          with:
-            module_type: 'shared'
-            sub_modules: ${{ matrix.shared-modules }}       
+
+   unit-tests-shared-modules:
+      needs: linter-shared-modules
+      if: ${{ needs.linter-shared-modules.result == 'success' }}
+      strategy:
+         matrix:
+            shared-modules: *shared-modules
+      uses: ./.github/workflows/unit-tests.yaml
+      with:
+         module_type: 'shared'
+         sub_modules: ${{ matrix.shared-modules }}
 
