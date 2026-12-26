@@ -31,7 +31,7 @@ jobs:
             version: ${{ env.GOLANGCI_VERSION }}
             working-directory: ${{ matrix.shared-modules }}
         - id: unit-tests
-          uses: ./github/workflows/unit-test.yaml
+          uses: ./github/workflows/unit-tests.yaml
           with:
             module_type: 'shared'
             sub_modules: ${{ matrix.shared-modules }}       
