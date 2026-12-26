@@ -29,5 +29,10 @@ jobs:
           uses: golangci/golangci-lint-action@v9
           with:
             version: ${{ env.GOLANGCI_VERSION }}
-            working-directory: ${{ matrix.shared-modules }}   
+            working-directory: ${{ matrix.shared-modules }}
+        - id: unit-tests
+          uses: ./github/workflows/unit-test.yaml
+          with:
+            module_type: 'shared'
+            sub_modules: ${{ matrix.shared-modules }}       
 
