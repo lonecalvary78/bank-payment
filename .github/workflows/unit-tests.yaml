@@ -8,6 +8,8 @@ on:
          sub_modules:
             type: string
             required: true   
+permissions:
+   contents: read 
 env:
     GO_VERSION: 1.27.5
 jobs:
